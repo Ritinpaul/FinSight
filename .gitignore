@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+*.log
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/
+
+# Generated sample datasets
+data/sample/*.csv
+
+# Internal planning docs (not for portfolio/repo history)
+IMPLEMENTATION_PLAN.md
