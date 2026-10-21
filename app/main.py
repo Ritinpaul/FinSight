@@ -4,10 +4,11 @@ from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 
 from app.config import Settings, get_settings
 from app.db import check_database_connection
-from app.dependencies import get_raw_transaction_repository
+from app.dependencies import get_phase2_processing_service, get_raw_transaction_repository
 from app.repositories.raw_transactions import RawTransactionRepository
-from app.schemas import IngestionResponse
+from app.schemas import CategorizationRequest, CategorizationResponse, IngestionResponse
 from app.services.ingestion import parse_transactions_csv
+from app.services.processing import Phase2ProcessingService
 
 app = FastAPI(title="FinSight API", version="0.1.0")
 
@@ -46,4 +47,20 @@ def ingest_transactions(
         rows_rejected=parsed.rows_rejected,
         inserted_rows=inserted_rows,
         validation_errors=parsed.validation_errors,
+    )
+
+
+@app.post("/process/categorize", response_model=CategorizationResponse)
+def process_categorize(
+    request: CategorizationRequest,
+    service: Phase2ProcessingService = Depends(get_phase2_processing_service),
+) -> CategorizationResponse:
+    summary = service.run(start_date=request.start_date, end_date=request.end_date)
+
+    return CategorizationResponse(
+        rows_scanned=summary.rows_scanned,
+        normalized_upserted=summary.normalized_upserted,
+        rule_assigned=summary.rule_assigned,
+        llm_fallback_count=summary.llm_fallback_count,
+        final_coverage_pct=summary.final_coverage_pct,
     )

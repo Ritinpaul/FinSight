@@ -1,22 +1,39 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 .venv/
 .pytest_cache/
 .ruff_cache/
-.env
-*.log
 .mypy_cache/
 .coverage
 htmlcov/
-.DS_Store
-.vscode/
-.idea/
 *.egg-info/
 dist/
 build/
 
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node & Next.js frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.vercel/
+frontend/.vercel/
+
 # Generated sample datasets
 data/sample/*.csv
-
-# Internal planning docs (not for portfolio/repo history)
-IMPLEMENTATION_PLAN.md
